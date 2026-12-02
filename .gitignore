@@ -1,0 +1,13 @@
+# secrets
+.env
+# virtual environment (rebuild with pip)
+mods/
+__pycache__/
+# live data, logs and backups (personal, big, change every second)
+logs/
+data/*.db
+data/rejects.csv
+data/fan_mode.txt
+ml/temps.csv
+*.bak
+*.bak-*

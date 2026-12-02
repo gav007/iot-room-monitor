@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}CONTROL ROOM{% endblock %}
+
+{% block content %}
+
+<h2>CONTROL ROOM</h2>
+<h2>{{ message }}</h2>
+<h3>Current mode: {{current_mode}}</h3>
+<div class="card">
+    <form method="POST" class="mode-row">
+        <button name="mode" value="ON" class="mode-btn {% if current_mode == 'ON' %}active{% endif %}">Fan ON</button>
+        <button name="mode" value="OFF" class="mode-btn {% if current_mode == 'OFF' %}active{% endif %}">Fan OFF</button>
+        <button name="mode" value="AUTO" class="mode-btn {% if current_mode == 'AUTO' %}active{% endif %}">AUTO</button>
+    </form>
+</div>
+
+
+{% endblock %}

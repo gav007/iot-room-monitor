@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Pi Stats{% endblock %}
+
+{% block content %}
+
+<h2>Pi-Dashboard</h2>
+<p>Last Checked: {{ latest_time }}</pp>
+
+   <!-- latency -->
+  <div class="card">
+    <p class="label">Latency to Google</p>
+    <p class="value">{{ current_latency }} ms</p>
+  </div>
+
+   <!-- cpu -->
+  <div class="card">
+    <p class="label">PI's CPU Consumption</p>
+    <p class="value">{{ cpu }} %</p>
+  </div>
+
+   <!-- memory -->
+  <div class="card">
+    <p class="label">PI's Memory Consumption</p>
+    <p class="value">{{ memory }} %</p>
+  </div>
+
+   <!-- disk -->
+  <div class="card">
+    <p class="label">PI's Disk Consumption</p>
+    <p class="value">{{ disk }} %</p>
+  </div>
+
+   <!-- cpu_temp -->
+  <div class="card">
+    <p class="label">PI's CPU Temp</p>
+    <p class="value">{{ cpu_temp }} C</p>
+  </div>
+
+</div>
+
+<!--Chart-->
+  
+{% endblock %}
+

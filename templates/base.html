@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="30">
+    <title>{% block title %}IoT Dashboard{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!--The header block-->
+    <header>
+        <h1>IoT Temperature Monitor</h1>
+
+    </header>
+
+    <!-- Nav and main content -->
+    <div class="layout">
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/control">Control Room</a>
+            <a href="/stats">Pi-Stats</a>
+            <a href="/news">News</a>
+            <a href="/port_scan">Scan Ports</a>
+            <a href="/weather">Weather Station</a>
+            <a href="/wifi_scan">Wifi Scanner</a>
+
+
+        </nav>
+        
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <!--Footer block-->
+    <footer>
+        <p>IoT Project | Raspberry Pi 5</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

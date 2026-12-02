@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}RTÉ News{% endblock %}
+
+{% block content %}
+
+<h2>Latest News</h2>
+
+{% for story in news_list %}
+
+    <div class="card news-card">
+
+        <!-- Left column: Image -->
+        {% if story["image"] %}
+            <a href="{{ story['link'] }}" target="_blank">
+                <img src="{{ story['image'] }}" alt="News image">
+            </a>
+        {% endif %}
+
+        <!-- Right column: Text -->
+        <div class="news-content">
+
+            <p class="news-category">{{ story["category"] }}</p>
+
+            <h3>
+                <a href="{{ story['link'] }}" target="_blank">
+                    {{ story["title"] }}
+                </a>
+            </h3>
+
+            <p>{{ story["description"] }}</p>
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+{% endblock %}

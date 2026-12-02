@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}WIFI{% endblock %}
+
+{% block content %}
+
+<!--CREATE A SIGNAL VAR -->
+{% set strength = "Strong"%}
+
+
+
+
+<h2>Wifi Scanner</h2>
+
+
+{% if message %}
+<div class="card">
+    <p>{{message}}</p>
+</div>
+{% endif %}
+
+{% for n in networks %}
+
+{% if n["SIGNAL"] >= 60 %}
+{% set strength = "Strong"%}
+
+{% elif n["SIGNAL"] >= 40%}
+{% set strength = "OK"%}
+
+{% else %}
+{% set strength = "Weak"%}
+
+{% endif %}
+
+    <div class="card">
+
+        {% if n["CONNECTED"]%}
+        <h3>{{ n["SSID"] }} (Connected!)</h3>
+        {% else %}
+        <h3>{{ n["SSID"] }}</h3>
+        {% endif %}
+
+        <p><strong>Signal:</strong> {{ n["SIGNAL"] }}% ({{ strength }})</p>
+        <p><strong>Channel:</strong> {{ n["CHANNEL"] }}</p>
+        <p><strong>Security:</strong> {{ n["SECURITY"] }}</p>
+        <p><strong>Frequency:</strong> {{ n["FREQ"] }}MHz</p>
+        <p><strong>Estimated distance from AP:</strong> {{ n["DISTANCE"] }}m</p>
+        
+
+    </div>
+    
+{% endfor %}
+
+
+
+
+{% endblock %}

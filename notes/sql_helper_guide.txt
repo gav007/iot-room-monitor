@@ -1,0 +1,237 @@
+SQLite Quick Reference & Refresher
+
+A clean, easy-to-read reference guide for querying and managing your SQLite databases.
+
+1. Quick CLI Tips (Dot Commands)
+
+Dot-commands configure the terminal display and manage the database CLI session.
+
+Note: Dot-commands do NOT end with a semicolon ;.
+
+.help
+
+Show a list of all dot-commands.
+
+.schema
+
+Display the structure (CREATE statements) of all tables.
+
+.schema table_name
+
+Display the structure of a specific table.
+
+.tables
+
+List all table names in the connected database.
+
+.headers on
+
+Show column header names in query output.
+
+.mode column
+
+Format output into neat, readable vertical columns.
+
+.mode line
+
+Display each column on its own line (great for wide rows).
+
+.quit or .exit
+
+Exit the SQLite terminal interface.
+
+2. Basic Querying (SELECT)
+
+Retrieve records from a database table.
+
+Get everything from a table:
+
+SELECT * FROM readings;
+
+
+Select specific columns:
+
+SELECT timestamp, sensor, value 
+FROM readings;
+
+
+Limit the number of returned rows:
+
+SELECT * FROM readings 
+LIMIT 10;
+
+
+Skip rows and fetch a page (Pagination):
+
+SELECT * FROM readings 
+LIMIT 10 OFFSET 20;
+
+
+3. Filtering Results (WHERE)
+
+Filter dataset based on conditions.
+
+Filter by exact match:
+
+SELECT * FROM readings 
+WHERE sensor = 'temp_01';
+
+
+Filter by numerical comparison:
+
+SELECT * FROM readings 
+WHERE value > 25.5;
+
+
+Combine conditions (AND / OR):
+
+SELECT * FROM readings 
+WHERE sensor = 'temp_01' 
+  AND value >= 20.0;
+
+
+Range checks (BETWEEN):
+
+SELECT * FROM readings 
+WHERE value BETWEEN 18.0 AND 24.0;
+
+
+List matching (IN):
+
+SELECT * FROM readings 
+WHERE sensor IN ('temp_01', 'humidity_01');
+
+
+Pattern matching / Searching text (LIKE):
+
+% matches any sequence of characters.
+
+_ matches a single character.
+
+-- Finds sensors starting with 'temp' (e.g., temp_01, temp_main)
+SELECT * FROM readings 
+WHERE sensor LIKE 'temp%';
+
+
+Check for missing data (IS NULL / IS NOT NULL):
+
+SELECT * FROM readings 
+WHERE value IS NOT NULL;
+
+
+4. Sorting & Uniqueness
+
+Organize query results.
+
+Sort ascending (Default - lowest to highest / A-Z):
+
+SELECT * FROM readings 
+ORDER BY timestamp ASC;
+
+
+Sort descending (highest to lowest / newest first):
+
+SELECT * FROM readings 
+ORDER BY timestamp DESC;
+
+
+Get distinct (unique) values:
+
+SELECT DISTINCT sensor 
+FROM readings;
+
+
+5. Summary & Aggregations
+
+Compute metrics across multiple rows.
+
+Common Aggregate Functions:
+
+COUNT(*) — Count number of rows
+
+AVG(column) — Calculate average
+
+SUM(column) — Calculate total sum
+
+MAX(column) — Find highest value
+
+MIN(column) — Find lowest value
+
+Example - General aggregates:
+
+SELECT 
+    COUNT(*) AS total_readings,
+    AVG(value) AS avg_value,
+    MAX(value) AS highest_value
+FROM readings;
+
+
+Group results (GROUP BY):
+
+SELECT sensor, AVG(value) AS average_val 
+FROM readings 
+GROUP BY sensor;
+
+
+Filter aggregated groups (HAVING):
+
+SELECT sensor, AVG(value) AS average_val 
+FROM readings 
+GROUP BY sensor 
+HAVING average_val > 50.0;
+
+
+6. Working with Dates & Times
+
+SQLite stores datetimes as strings, numbers, or standard CURRENT_TIMESTAMP.
+
+Filter by recent entries:
+
+SELECT * FROM readings 
+WHERE timestamp >= datetime('now', '-1 day');
+
+
+Filter between specific date strings:
+
+SELECT * FROM readings 
+WHERE timestamp BETWEEN '2026-10-01' AND '2026-10-05';
+
+
+7. Adding, Updating, & Deleting Data (DML)
+
+Modify rows inside your database.
+
+Insert a single row:
+
+INSERT INTO readings (sensor, value) 
+VALUES ('temp_01', 22.4);
+
+
+Update existing records:
+
+UPDATE readings 
+SET value = 23.0 
+WHERE id = 1;
+
+
+Delete specific records:
+
+DELETE FROM readings 
+WHERE id = 5;
+
+
+8. Common Syntax Gotchas
+
+Always end SQL queries with a semicolon ;
+If you hit enter without a semicolon, SQLite shows ...> expecting more input.
+
+Quotes Matter:
+
+Single quotes 'text' are for string values.
+
+Double quotes "column_name" or brackets [column_name] are for identifiers with spaces.
+
+Never wrap an entire SQL query in quotes inside the CLI shell.
+
+Cancel a stuck line:
+If you get stuck on ...>, press Ctrl + C to interrupt and return to the main sqlite> prompt.

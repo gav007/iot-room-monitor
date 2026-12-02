@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Now{% endblock %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+<p>Last Reading: {{ temp_time }}</p>
+
+ <!-- holds cards -->
+<div class="cards">
+  <!-- Current temp -->
+  <div class="card">
+    <p class="label"> Now</p>
+    <p class="value">{{ current }} °C</p>
+  </div>
+   <!-- max temp -->
+  <div class="card">
+    <p class="label">Max (Last Hour)</p>
+    <p class="value">{{ max_temp}} °C</p>
+  </div>
+   <!-- min temp -->
+  <div class="card">
+    <p class="label">Min (Last Hour)</p>
+    <p class="value">{{ min_temp}} °C</p>
+  </div>
+   <!-- average temp -->
+  <div class="card">
+    <p class="label">Average (Last Hour)</p>
+    <p class="value">{{ average_temp}} °C</p>
+  </div>
+   <!-- median temp -->
+  <div class="card">
+    <p class="label">Median (Last Hour)</p>
+    <p class="value">{{ median }} °C</p>
+  </div>
+  
+
+</div>
+
+<!--Chart-->
+  <div class="card chart">
+    <h3>Last 24 hours</h3>
+    <img src="{{ url_for('static', filename='history.png') }}" alt="Temperature chart">
+  </div>
+{% endblock %}
+

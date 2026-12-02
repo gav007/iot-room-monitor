@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Pi Stats{% endblock %}
+
+{% block content %}
+
+<h2>Pi-Weather-Station</h2>
+<h3>Sourced from <strong>OpenWeather API</strong></h3>
+
+   <!--  -->
+  <div class="card">
+    <p class="label">Current Temp</p>
+    <p class="value">{{ temp }} °C</p>
+  </div>
+
+   <!-- cpu -->
+  <div class="card">
+    <p class="label">Feels Like</p>
+    <p class="value">{{  feels_like }} °C</p>
+  </div>
+
+   <!-- memory -->
+  <div class="card">
+    <p class="label">Humidity</p>
+    <p class="value">{{ humidity }} %</p>
+  </div>
+
+   <!-- disk -->
+  <div class="card">
+    <p class="label">Air Pressure</p>
+    <p class="value">{{ pressure }} hPa</p>
+  </div>
+
+   <!-- cpu_temp -->
+  <div class="card">
+    <p class="label">Wind Speed</p>
+    <p class="value">{{ wind_speed }} km/h</p>
+  </div>
+
+</div>
+
+<!--Chart-->
+  
+{% endblock %}
+
