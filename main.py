@@ -11,6 +11,7 @@ from helpers.latency_check import latency
 from helpers.latency_check import latency_loop
 from helpers.fan import control
 from helpers.fan_mode import get_mode, set_mode
+from helpers.clean_reading import check_reading
 
 # RUN MAIN
 
@@ -34,7 +35,10 @@ def main():
             #print(temp_data_unprocessed)
             celsius = raw_to_celsius(temp_data_unprocessed)
 
-            readings.append(celsius)
+            # BOUNCER: only clean readings go into the average (rejects go to data/rejects.csv)
+
+            if check_reading(celsius):
+                readings.append(celsius)
 
             # AVERAGES THE READINGS
 
