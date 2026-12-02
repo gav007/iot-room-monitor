@@ -1,0 +1,8 @@
+flask
+pyserial
+matplotlib
+pexpect
+psutil
+requests
+python-dotenv
+livereload
